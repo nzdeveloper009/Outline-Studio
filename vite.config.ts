@@ -2,8 +2,10 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
-// Required for GitHub Pages project sites: https://username.github.io/Outline-Studio/
+/** GitHub Pages project site needs /Outline-Studio/ — Vercel/Netlify use / */
+const base = process.env.GITHUB_PAGES === 'true' ? '/Outline-Studio/' : '/'
+
 export default defineConfig({
-  base: '/Outline-Studio/',
+  base,
   plugins: [react(), tailwindcss()],
 })

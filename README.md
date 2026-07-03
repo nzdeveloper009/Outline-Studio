@@ -34,7 +34,19 @@ npm run build
 npm run preview
 ```
 
-Preview matches GitHub Pages at `http://localhost:4173/Outline-Studio/`.
+Preview at `http://localhost:4173/` (Vercel-style). For GitHub Pages preview: `npm run preview:gh-pages`.
+
+---
+
+## Deploy to Vercel
+
+1. Import the GitHub repo at [vercel.com](https://vercel.com)
+2. **Framework preset:** Vite (auto-detected)
+3. **Build command:** `npm run build`
+4. **Output directory:** `dist`
+5. Deploy — no extra env vars needed (`base` is `/` by default)
+
+`vercel.json` is included for SPA fallback (share links with `?outline=...`).
 
 ---
 
@@ -49,6 +61,8 @@ This is a **Vite + React** app. GitHub Pages cannot run `/src/main.tsx` from the
 3. Under **Build and deployment → Source**, choose **GitHub Actions** (not “Deploy from branch / root”)
 4. After the workflow runs, the site live at:  
    **https://nzdeveloper009.github.io/Outline-Studio/**
+
+The GitHub Action sets `GITHUB_PAGES=true` so assets use the `/Outline-Studio/` base path. Vercel builds without that variable.
 
 ### Manual alternative
 

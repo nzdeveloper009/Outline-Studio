@@ -14,8 +14,9 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview --base /Outline-Studio/",
-    "predeploy": "npm run build",
+    "preview": "vite preview",
+    "preview:gh-pages": "vite preview --base /Outline-Studio/",
+    "predeploy": "GITHUB_PAGES=true npm run build",
     "deploy": "gh-pages -d dist"
   },
   "dependencies": {
